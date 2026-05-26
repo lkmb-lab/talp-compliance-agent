@@ -1,0 +1,16 @@
+{
+  "investment_id": "INV-001",
+  "company_name": "Tech Solutions Inc",
+  "sector": "Technology",
+  "amount": 1000000,
+  "currency": "USD",
+  "risk_profile": "moderate",
+  "geographic_regions": ["North America", "Europe"],
+  "compliance_requirements": [
+    "AML",
+    "KYC",
+    "GDPR",
+    "SOX"
+  ],
+  "timestamp": "2024-05-25T10:00:00Z"
+}

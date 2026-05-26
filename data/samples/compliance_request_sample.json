@@ -1,0 +1,18 @@
+{
+  "analysis_id": "COMP-001",
+  "investment_id": "INV-001",
+  "status": "compliant",
+  "matched_rules": [
+    "AML-001",
+    "KYC-001",
+    "GDPR-001"
+  ],
+  "gaps": [
+    {
+      "rule_id": "SOX-001",
+      "severity": "high",
+      "description": "Missing SOX audit trail"
+    }
+  ],
+  "timestamp": "2024-05-25T10:30:00Z"
+}

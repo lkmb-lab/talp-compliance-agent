@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  compliance-agent:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./storage:/app/storage
+    environment:
+      - ENVIRONMENT=development
+      - DATABASE_URL=sqlite:///./storage/db/compliance_agent.db
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  streamlit:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./storage:/app/storage
+    environment:
+      - ENVIRONMENT=development
+    command: streamlit run streamlit_app.py --server.port=8501 --server.address=0.0.0.0
+    depends_on:
+      - compliance-agent
