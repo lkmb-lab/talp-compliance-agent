@@ -176,3 +176,39 @@ class CatalogRepository:
     def clear_cache(self):
         """Limpar cache de regras carregadas."""
         self._rules_cache = None
+
+    def sync_csv_to_db(self) -> int:
+        """
+        Sincronizar regras do CSV para o banco de dados.
+
+        Returns:
+            Número de regras sincronizadas
+        """
+        try:
+            from app.services.persistence_service import PersistenceService
+
+            # Carregar regras do CSV
+            rules = self.load_rules()
+
+            # Converter para dicionários
+            rules_dict = [
+                {
+                    "rule_id": rule.rule_id,
+                    "name": rule.name,
+                    "domain": rule.domain,
+                    "description": rule.description,
+                    "mandatory": rule.mandatory,
+                    "blocking": rule.blocking,
+                    "keywords": rule.keywords,
+                    "evidence": rule.evidence,
+                }
+                for rule in rules
+            ]
+
+            # Salvar no banco
+            count = PersistenceService.save_rule_catalog(rules_dict)
+            return count
+
+        except Exception as e:
+            print(f"Erro ao sincronizar catálogo: {e}")
+            return 0

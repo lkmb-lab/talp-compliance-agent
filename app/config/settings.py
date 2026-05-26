@@ -5,6 +5,8 @@ Configurações da aplicação
 from pydantic_settings import BaseSettings
 
 
+from pydantic import Extra
+
 class Settings(BaseSettings):
     """Configurações da aplicação."""
 
@@ -25,9 +27,11 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     log_file: str = "./storage/logs/app.log"
 
+
     class Config:
         env_file = ".env"
         case_sensitive = False
+        extra = Extra.allow
 
 
 settings = Settings()
