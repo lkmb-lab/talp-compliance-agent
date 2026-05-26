@@ -41,10 +41,16 @@ class InvestResult(BaseModel):
 
 
 class InvestContext(BaseModel):
-    """Contexto do investimento a ser analisado."""
+    """Contexto do investimento a ser analisado - normalizando resultado do talp-invest-agent."""
 
     investment_id: str
-    invest_result: InvestResult
+    overall_status: str  # "unknown", "approved", "warning", "rejected"
+    score: Optional[float] = None  # 0-100
+    warnings: list[str] = Field(default_factory=list)
+    failed: list[str] = Field(default_factory=list)
+    detected_problems: list[str] = Field(default_factory=list)
+    recommendations: list[str] = Field(default_factory=list)
+    invest_result: Optional[InvestResult] = None
     timestamp: datetime = Field(default_factory=datetime.now)
 
 

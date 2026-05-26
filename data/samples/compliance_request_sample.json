@@ -1,18 +1,23 @@
 {
-  "analysis_id": "COMP-001",
-  "investment_id": "INV-001",
-  "status": "compliant",
-  "matched_rules": [
-    "AML-001",
-    "KYC-001",
-    "GDPR-001"
-  ],
-  "gaps": [
-    {
-      "rule_id": "SOX-001",
-      "severity": "high",
-      "description": "Missing SOX audit trail"
-    }
-  ],
-  "timestamp": "2024-05-25T10:30:00Z"
+  "investment_id": "INV-2026-001",
+  "invest_result": {
+    "investment_id": "INV-2026-001",
+    "status": "warning",
+    "criteria_results": [
+      {
+        "criterion_id": "EST-001",
+        "criterion_name": "Estimable",
+        "result": true,
+        "evidence": "Dados financeiros disponíveis"
+      },
+      {
+        "criterion_id": "TEST-001",
+        "criterion_name": "Testable",
+        "result": false,
+        "evidence": "Histórico insuficiente de performance"
+      }
+    ],
+    "summary": "Resultado do invest-agent",
+    "metadata": {}
+  }
 }
