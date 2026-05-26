@@ -1,21 +1,19 @@
 """
-TALP Compliance Agent - Aplicação principal FastAPI
+TALP Compliance Agent - Aplicação principal FastAPI.
 """
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-# Importar rotas
-from app.api.routes import health, compliance
+from app.api.routes import catalog, compliance, compliance_runs, health
+from app.db.init_db import init_db
 
-# Criar aplicação FastAPI
 app = FastAPI(
     title="TALP Compliance Agent API",
-    description="Agente de análise de conformidade regulatória",
+    description="Agente intermediário para análise de regras de negócio e compliance.",
     version="0.1.0",
 )
 
-# Configurar CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -24,30 +22,21 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Incluir rotas
 app.include_router(health.router, tags=["health"])
 app.include_router(health.api_v1_router, tags=["health"])
-app.include_router(compliance.router, tags=["compliance"])
+app.include_router(compliance.router)
+app.include_router(compliance_runs.router)
+app.include_router(catalog.router)
 
 
 @app.on_event("startup")
-async def startup_event():
-    """Executado ao iniciar a aplicação."""
-    print("🚀 TALP Compliance Agent iniciado")
+async def startup_event() -> None:
+    """Inicializa recursos mínimos da aplicação."""
+    init_db()
+    print("TALP Compliance Agent iniciado")
 
 
 @app.on_event("shutdown")
-async def shutdown_event():
-    """Executado ao desligar a aplicação."""
-    print("🛑 TALP Compliance Agent desligado")
-
-
-if __name__ == "__main__":
-    import uvicorn
-
-    uvicorn.run(
-        "app.main:app",
-        host="0.0.0.0",
-        port=8000,
-        reload=True,
-    )
+async def shutdown_event() -> None:
+    """Finaliza a aplicação."""
+    print("TALP Compliance Agent desligado")
