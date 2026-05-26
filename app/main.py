@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 # Importar rotas
-from app.api.routes import health
+from app.api.routes import health, compliance
 
 # Criar aplicação FastAPI
 app = FastAPI(
@@ -26,6 +26,8 @@ app.add_middleware(
 
 # Incluir rotas
 app.include_router(health.router, tags=["health"])
+app.include_router(health.api_v1_router, tags=["health"])
+app.include_router(compliance.router, tags=["compliance"])
 
 
 @app.on_event("startup")

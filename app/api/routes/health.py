@@ -3,6 +3,7 @@ Rota de health check
 """
 
 from fastapi import APIRouter
+from app.schemas.models import HealthResponse
 
 router = APIRouter()
 
@@ -29,3 +30,17 @@ async def root():
             "redoc": "/redoc",
         },
     }
+
+
+# Router para a API v1
+api_v1_router = APIRouter(prefix="/api/v1", tags=["health"])
+
+
+@api_v1_router.get("/health")
+async def health_check_v1():
+    """Verifica se o agente está ativo e saudável (API v1)."""
+    return HealthResponse(
+        status="healthy",
+        service="talp-compliance-agent",
+        version="0.1.0",
+    )
